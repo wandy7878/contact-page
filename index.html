@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>お問い合わせ</title>
+<meta name="description" content="ご質問やご相談をお送りいただけるお問い合わせフォームです。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="bundle.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="contact.css">
+</head>
+<body>
+<main class="page">
+  <header class="stack-2">
+    <h1 class="text-large-title">お問い合わせ</h1>
+    <p class="text-body secondary">ご質問やご相談をお送りください。入力したメールアドレスに返信します。</p>
+  </header>
+
+  <div class="banner" id="notice" role="status" tabindex="-1" hidden>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path id="notice-icon" d=""/></svg>
+    <div class="main"><p class="text-headline" id="notice-title"></p><p class="text-callout" id="notice-body"></p></div>
+  </div>
+
+  <form class="card form" id="form" novalidate>
+    <p class="text-subhead secondary">すべての項目を入力してください。</p>
+
+    <div class="field">
+      <label class="text-subhead" for="name">お名前</label>
+      <input class="input text-body" id="name" name="name" type="text" autocomplete="name" required>
+      <p class="message error text-footnote" id="name-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <label class="text-subhead" for="email">メールアドレス</label>
+      <input class="input text-body" id="email" name="email" type="email" autocomplete="email" placeholder="例: name@example.com" required>
+      <p class="message error text-footnote" id="email-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <label class="text-subhead" for="topic">お問い合わせの種類</label>
+      <select class="input text-body" id="topic" name="topic" required>
+        <option value="">選択してください</option>
+        <option>サービスについて</option>
+        <option>料金や見積もり</option>
+        <option>不具合や困りごと</option>
+        <option>その他</option>
+      </select>
+      <p class="message error text-footnote" id="topic-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <label class="text-subhead" for="message">内容</label>
+      <textarea class="input text-body" id="message" name="message" rows="6" aria-describedby="message-hint" required></textarea>
+      <p class="text-footnote secondary" id="message-hint">知りたいことや、困っている状況を具体的に書いてください。</p>
+      <p class="message error text-footnote" id="message-error" hidden></p>
+    </div>
+
+    <div hidden><label for="extra">この欄は空のままにしてください</label><input id="extra" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+    <p class="text-footnote secondary">いただいた個人情報は、お問い合わせへの対応にだけ使います。</p>
+    <div class="actions end"><button class="btn primary text-headline" id="submit" type="submit">送信する</button></div>
+  </form>
+
+  <section class="empty" id="done" hidden>
+    <svg class="icon success" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+    <div class="stack-2">
+      <h2 class="text-title-3" id="done-title" tabindex="-1">お問い合わせを受け付けました</h2>
+      <p class="text-body secondary">内容を確認し、メールで返信します。</p>
+    </div>
+    <button class="btn text-headline" id="again" type="button">続けて問い合わせる</button>
+  </section>
+</main>
+<script src="contact.js"></script>
+</body>
+</html>

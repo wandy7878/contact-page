@@ -1,0 +1,5 @@
+/* このページだけの指定。値はすべてトークンを使う */
+body { display: grid; justify-items: center; }
+.page { max-width: var(--size-readable); }
+textarea.input { display: block; resize: vertical; }
+[hidden] { display: none !important; }
